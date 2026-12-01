@@ -20,7 +20,7 @@ winget install --id MSYS2.MSYS2 --exact
 
 ### Step 3: Run Windows Setup Script in MSYS2 UCRT64
 
-Open MSYS2 UCRT64 (search for this in the Start menu) and run the command below:
+**Open MSYS2 UCRT64** (search for this in the Start menu) and run the command below:
 
 ```
 pacman -Syu && (curl -fsSL https://raw.githubusercontent.com/Rutgers-RPL/setup-script/refs/heads/main/setup-windows.sh | bash)
