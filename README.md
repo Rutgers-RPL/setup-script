@@ -56,20 +56,3 @@ curl -fsSL https://raw.githubusercontent.com/Rutgers-RPL/setup-script/refs/heads
 ```
 
 This will install CMake, Ninja, gcc-arm-none-eabi, and a few other tools you will need.
-
-### Step 3 (optional): Setting up VS Code
-
-Make sure you have vscode installed, and add it to your path. In wsl, you should just be able to type `code .` in any folder to open that folder in vscode. The only extension that really helps is clangd. For clangd to work, put something like this
-
-```
-{
-    "clangd.path": "/usr/bin/clangd",
-    "clangd.arguments": [
-        "--compile-commands-dir=build/Debug",
-        "--query-driver=/usr/bin/arm-none-eabi-g++",
-        "--background-index"
-    ]
-}
-```
-
-In your `.vscode/setting.json` file. Note that --compile-commands-dir might be different for the repo you are working in. Ask a team lead about it if you need help.
