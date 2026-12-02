@@ -4,7 +4,7 @@
 
 ### Step 1 (if you don't already have it): Install Git
 
-Either install Git via the website (<https://git-scm.com/install/windows>) or run the command below in PowerShell:
+Either install Git via the [website](https://git-scm.com/install/windows) or run the command below in PowerShell:
 
 ```
 winget install --id Git.Git --exact
@@ -20,19 +20,21 @@ winget install --id MSYS2.MSYS2 --exact
 
 ### Step 3: Run Windows Setup Script in MSYS2 UCRT64
 
-Open MSYS2 UCRT64 (search for this in the Start menu) and run the command below:
+Open MSYS2 UCRT64 (search for this in the Start menu) and update everything by running `pacman -Syu`. If prompted to close the terminal, reopen MSYS2 UCRT64 and rerun `pacman -Syu` until everything is updated. After that, run the command below:
 
 ```
-pacman -Syu && (curl -fsSL https://raw.githubusercontent.com/Rutgers-RPL/setup-script/refs/heads/main/setup-windows.sh | bash)
+curl -fsSL https://raw.githubusercontent.com/Rutgers-RPL/setup-script/refs/heads/main/setup-windows.sh | bash
 ```
 
-### Step 4: Add MSYS2 UCRT64 bin to PATH:
+### Step 4: Add MSYS2 UCRT64 bin to user Path:
 
-Either manually add "C:\msys64\ucrt64\bin" to your user PATH, or run the command below in PowerShell:
+Either manually add "C:\msys64\ucrt64\bin" to your user Path, or run the command below in PowerShell once:
 
 ```
 [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ';C:\msys64\ucrt64\bin', 'User')
 ```
+
+Restart any open terminals and VSCode so that they use the updated Path.
 
 ## Linux/WSL Instructions
 
